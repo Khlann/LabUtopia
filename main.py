@@ -16,6 +16,8 @@ def parse_args():
                        help='Configuration file name (without .yaml extension)')
     parser.add_argument('--config-dir', type=str, default='config',
                        help='Configuration directory path (default: config)')
+    parser.add_argument('--max-episodes', type=int, default=None,
+                       help='Override config max_episodes (e.g. 1 to collect a single episode)')
     return parser.parse_args()
 
 # Get command line arguments
@@ -51,6 +53,8 @@ from factories.controller_factory import create_controller
 def main():
     hydra.initialize(config_path=args.config_dir, job_name=args.config_name)
     cfg = hydra.compose(config_name=args.config_name)
+    if args.max_episodes is not None:
+        cfg.max_episodes = int(args.max_episodes)
     os.makedirs(cfg.multi_run.run_dir, exist_ok=True)
     OmegaConf.save(cfg, cfg.multi_run.run_dir + "/config.yaml")
 

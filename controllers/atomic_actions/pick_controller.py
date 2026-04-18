@@ -299,6 +299,8 @@ class PickController(BaseController):
             "graduated_cylinder_02": 0.018,
             "graduated_cylinder_03": 0.024,
             "graduated_cylinder_04": 0.030,
+            # 5cm cube (tutorial_pick_cube). MUST be < 0.04 (see _handle_start_state) or phase-4 "close" widens fingers.
+            "tutorialpickcube": 0.012,
         }
 
         for key in gripper_distances:
@@ -333,6 +335,7 @@ class PickController(BaseController):
             "graduated_cylinder_04": 0.0,
             "volume_flask": 0.05,
             "glass_rod": 0.02,
+            "tutorialpickcube": 0.0,
         }
 
         for key in offsets:
@@ -358,7 +361,8 @@ class PickController(BaseController):
             "graduated_cylinder_01": 0.05,
             "graduated_cylinder_02": 0.03,
             "graduated_cylinder_03": 0.03,
-            "graduated_cylinder_04": 0.03
+            "graduated_cylinder_04": 0.03,
+            "tutorialpickcube": 0.00,
         }
 
         for key in offsets:
